@@ -1,36 +1,48 @@
+[![Version](https://img.shields.io/badge/version-1.0.3--beta.2-blue)](murmurbox.bash)
+[![English](https://img.shields.io/badge/language-English-blue)](README.md)
+[![Türkçe](https://img.shields.io/badge/dil-T%C3%BCrk%C3%A7e-red)](README_TR.md)
+
 ```mathematica
 Authors; murmur Feathea reepNao
 
 888888b.                              .d8888b.  888888b.            8888888b.                   888   
-888  "88b                            d88P  Y88b 888  "88b           888   Y88b                  888    
-888  .88P                                   888 888  .88P           888    888                  888    
+888  "88b                            d88P  Y88b 888  "88b           888   Y88b                  888
+888  .88P                                   888 888  .88P           888    888                  888
 8888888K.   .d88b.  888d888 88888b.       .d88P 8888888K.   .d88b.  888   d88P .d88b.   .d88b.  888888 
-888  "Y88b d88" 88b 888P"   888 "88b  .od888P"  888  "Y88b d8P  Y8b 8888888P" d88 "88b d88 "88b 888    
-888    888 888  888 888     888  888 d88P"      888    888 88888888 888 T88b  888  888 888  888 888    
+888  "Y88b d88" 88b 888P"   888 "88b  .od888P"  888  "Y88b d8P  Y8b 8888888P" d88 "88b d88 "88b 888
+888    888 888  888 888     888  888 d88P"      888    888 88888888 888 T88b  888  888 888  888 888
 888   d88P Y88..88P 888     888  888 888"       888   d88P Y8b.     888  T88b Y88..88P Y88..88P Y88b.  
-8888888P"   "Y88P"  888     888  888 888888888  8888888P"   "Y8888  888   T88b "Y88P"   "Y88P"   "Y888 
+8888888P"   "Y88P"  888     888  888 888888888  8888888P"   "Y8888  888   T88b "Y88P"   "Y88P"   "Y888
 ```
+
 <img src="https://github.com/user-attachments/assets/a0c209ab-0592-4053-bcf3-8214b3430205" 
     style="width: 100%; object-fit: cover;">
+
 <!-- ![alt text](https://www.born2beroot.com/images/b2r.png "© born2beroot") -->
+
 ---
 
 # murmurBOX scripts pack
 
-installation | update
+![murmurBOX main menu](assets/menu.png)
+
+## Installation / update
 
 ```bash
 git clone https://github.com/murmurlab/scripts.git ~/.murmurbox ; bash ~/.murmurbox/murmurbox.bash
-
 ```
 
-alternative installation
+> [!NOTE]
+> Run `bash ~/.murmurbox/murmurbox.bash` to open the menu.
 
-```bash
-curl -sSL https://raw.githubusercontent.com/murmurlab/scripts/master/murmurbox.bash |bash
-```
+### ~~Alternative installation~~
 
-uninstallation
+> [!WARNING]
+> Currently not working; this installation method will be reworked later.
+
+~~`curl -sSL https://raw.githubusercontent.com/murmurlab/scripts/master/murmurbox.bash |bash`~~
+
+## Uninstallation
 
 ```bash
 rm -fr ~/.murmurbox
@@ -38,184 +50,193 @@ rm -fr ~/.murmurbox
 
 ---
 
-- ## Home backup (`b`)
+## Features
 
-  Select `b` in the main menu to configure and run a backup, a dry run, or an
-  integrity check on an existing archive. Set source/output paths, exclusions,
-  compression, post-backup verification, verbose output, and an optional error log.
-  Enter paths and patterns without shell quotes; spaces, `~`, and `~/` are supported.
-  Settings last until you leave this submenu. `r` runs, `h` shows script help,
-  and `q`, `0`, or Enter returns to the main menu. Existing output files are refused.
-  Backup names receive a timestamp before the extension; choose an extension matching
-  the selected compression. When saving inside the source, exclude the destination
-  directory (and any error log) from the backup.
+### SSH server (`ss`)
 
-  Requires Bash 4.4+, GNU tar, GNU find, and the selected compression tool.
-  The module lives in `modules/backup_home/`: `main.bash` opens the menu and
-  `backup-home.bash` provides the CLI. Open the menu directly with
-  `bash modules/backup_home/main.bash`, or show CLI help with
-  `bash modules/backup_home/backup-home.bash --help`.
-  Run submenu checks with `python3 tests/backup_home_test.py`.
+Configures and starts an SSH server on Linux using a systemd user service, with
+port `4444` as the default. Requires the OpenSSH server to be installed. This
+module does not set up an SSH server on macOS.
 
-- ## NEW! web ftp explorer (canary) 12)
+From another computer, connect with:
 
-  Similar to FTP Server opened from the web: LAN/WAN file manager
-  ![alt text](assets/wfm.png "ss")
+```bash
+ssh -p 4444 username@192.168.1.10
+```
 
-- ## NEW! dynamic goinfre (canary) 10)
+Replace `username` and `192.168.1.10` with the account name and IP address of the
+computer running the server. That computer must be reachable on the SSH port.
 
-    **select for first-setup 2) then,**
+For example, clone a repository over SSH:
 
-    > MSVSCode backups are made to Google Drive via skicka. If skicka does not work, you cannot make MSVSCode backups.
-    To make skicka work, you need to create a project in console.cloud.google.com, select First Backup 2), and after the process is finished, enter the client ID and client secret in ~/.skicka.config. Then, in the APIs & Services section, open the Google Drive API in the Enabled APIs & services section. Then, in the OAuth consent screen section, you need to either publish the application or add yourself.
-    Finally, do not forget to remove the comment line in SKICKA CONFIG.
-  
-    Store your VS Code and browsers' data on '/goinfre' for a smoother and faster experience."
+```text
+$ git clone ssh://murmur@k1m10s04.101example.com.tr:4444/home/murmur/sgoinfre/testrepo /tmp/test
+Cloning into '/tmp/test'...
+(murmur@k1m10s04.101example.com.tr) Password:
+client_input_hostkeys: received duplicated ssh-rsa host key
+pyenv: cannot rehash: /opt/pyenv/shims isn't writable
+remote: Enumerating objects: 434, done.
+remote: Counting objects: 100% (434/434), done.
+remote: Compressing objects: 100% (181/181), done.
+remote: Total 434 (delta 241), reused 431 (delta 240), pack-reused 0
+Receiving objects: 100% (434/434), 425.32 KiB | 30.38 MiB/s, done.
+Resolving deltas: 100% (241/241), done.
+```
 
-  - Select 1: Download Backups
+The source repository can be either a bare repository or a regular Git repository.
 
-    The user is asked for a Git repository address and the necessary checks are performed.
-    If brew is not installed, Homebrew, go and go skicka tool are installed.
-    Backups are downloaded.
-    The necessary files for Microsoft Edge, Google Chrome and msvscode are downloaded and extracted.
-    Aliases are created for browsers if they do not exist.
-    >msvscode | google-chrome can be opened by typing kode | chrome in the terminal.
+### Local Git repository (`vg`)
 
-  - Seçenek 2: First Backups
-  
-    The user's MSVSCode and browser data are backed up to the Git repository and the cloud.
+Creates an empty bare Git repository at `~/.vogsphere` to use as a Git remote.
+Select `vg` on the host computer, then use `ss` to start its SSH server on Linux.
+From another computer, clone the repository with:
 
-  - Seçenek 3: Uploading Browser Data to Git
+```bash
+GIT_SSH_COMMAND='ssh -p 4444' git clone username@192.168.1.10:.vogsphere project
+```
 
-   All browser data is added to and backed up to the Git repository.
+Use the host computer's account name and IP address, as in the SSH example above.
+The clone is saved in the local `project` directory. The repository is initially
+empty; commits can be pushed to it from a working copy.
 
-  - Seçenek 4: Uploading VS Code Data to the Cloud
+### Home backup (`b`)
 
-    VS Code data is backed up and uploaded to the cloud using skicka.
+Select `b` from the main menu to create a backup, preview what would be included,
+or verify an existing archive. Choose the source, destination, exclusions, and
+compression method before running the backup.
 
-- ## big file finder 1)
+### NEW! web ftp explorer (canary) (`w`)
 
-    > Lists directories in the given directory with a size greater than the given size up to the given depth
-    .
-    ![alt text](bigsmoke.jpeg "© born2beroot")
+Similar to FTP Server opened from the web: LAN/WAN file manager
+![alt text](assets/wfm.png "ss")
 
-- ## mac storage cleaner 2)
+### dynamic goinfre
 
-    program/command removes:
-  - the Trash contents.
-  - 42 caches from Library and Home directories.
-  - Chrome Caches.
-  - VSCode Caches and its workspaces cache storage.
-  - Social Media Apps Caches, like Slack and Discord.
-  - FileSystems which are located in browsers profiles directories, such as Chrome and Chromium.
-  
-  https://github.com/ombhd/Cleaner_42
+> [!CAUTION]
+> Deprecated; this feature is no longer maintained.
 
-- ## recovery 42 disk (mount disk) 3)
+### big file finder (`f`)
 
-    ! Attention You're responsible !
-    \
-    **fix this**
-    > Login hook
-    >>Failed to find an iSCSI volume with the right name
-    >---------------------------------------------| OK |
+> Lists directories in the given directory with a size greater than the given size up to the given depth
+>
+> ![alt text](assets/bigsmoke.jpeg "© born2beroot")
 
-- ## install sleepwipe 4)
-    >
-    >sleepwipe is alternative to caffeinate
+### mac storage cleaner (`c`)
 
-    ```none
-    NAME
-                    sleepwipe -- prevent the system from sleeping on behalf of a utility
-    SYNOPSIS
-                    sleepwipe [-a] [-t timeout]
-    DESCRIPTION
-                    sleepwipe prevents the system from going to sleep based on specific events.
-                    If no events are specified, the sleep prevention is activated indefinitely.
-                    A helper event can be specified to perform actions based on that event; for example,
-                    waiting for the exit status of a given process ID and reactivating sleep when it exits.
-                    Available options:
-                    -t              This event prevents the system from going to sleep for the given value (in seconds).
-                                    It returns an error if no value is specified.
-                    -p              This event prevents the system from going to sleep until the given process ID exits.
-                                    If no process ID is specified, an error is thrown.
-                    -k              Do not block the computer sleep feature unless you click on some specific keys of
-                                    the keyboard and the mouse.
-    Currently Unavailable
-                    -k, key, keyboard
-    ```
+  program/command removes:
 
-    oss https://github.com/fleizean/sleepwipe
+- the Trash contents.
+- 42 caches from Library and Home directories.
+- Chrome Caches.
+- VSCode Caches and its workspaces cache storage.
+- Social Media Apps Caches, like Slack and Discord.
+- FileSystems which are located in browsers profiles directories, such as Chrome and Chromium.
 
-- ## .zlogin 5)
+https://github.com/ombhd/Cleaner_42
 
-    autorun config of frequently used settings for login event
+### recovery 42 disk (mount disk) (`i`)
 
-  - enable dark mode
-  - set "code" cmd
+> [!NOTE]
+> Legacy feature, available only on macOS. Originally intended to address the 42 home disk login error: `Failed to find an iSCSI volume with the right name`.
 
-- ## matrix 6)
-    >
-    >start bit matris view within sleepwipe
+### sleepwipe (`s`)
 
-    ```py
-    $>
-    0101010101010101001010101010101010
-    0101010101010101001010101010101010
-    0101010101010101001010101010101010
-    0101010101010101001010101010101010
-    0101010101010101001010101010101010
-    0101010101010101001010101010101010
-    0101010101010101001010101010101010
-    0101010101010101001010101010101010
-    0101010101010101001010101010101010
-    0101010101010101001010101010101010
-    0101010101010101001010101010101010...
-    
-    ```
+sleepwipe is an alternative to caffeinate that prevents the system from sleeping.
 
-- ## install brew 7)
+> [!NOTE]
+> The command below is a usage example for demonstration purposes.
 
-    >install brew package mgr
+```bash
+sleepwipe -t 60
+```
 
-- ## install valgrind 8)
+[Source code](https://github.com/fleizean/sleepwipe)
 
-  Valgrind is an open-source tool used for detecting memory errors and performance issues.
+### matrix (`m`)
 
-- ## gnirehted installer 9)
+> start bit matris view within sleepwipe
 
-    USB debugging must be enabled.
+```text
+  $>
+  0101010101010101001010101010101010
+  0101010101010101001010101010101010
+  0101010101010101001010101010101010
+  0101010101010101001010101010101010
+  0101010101010101001010101010101010
+  0101010101010101001010101010101010
+  0101010101010101001010101010101010
+  0101010101010101001010101010101010
+  0101010101010101001010101010101010
+  0101010101010101001010101010101010
+  0101010101010101001010101010101010...
 
-    The bridge is connected to the VPN as a VPN. The apk directly configures the VPN configuration (not only for VPN, but also for running adb forward and reverse commands required for communication between the adb on the server and the adb on the android).
+```
 
-    I do not want to write detailed usage because the program is explained in the repo below.
+### Murminette
 
-    The program is started in the last line of the script on the first installation. To run it again, just run the last line.
+Runs the Murminette tester for 42 projects, installing or updating its local files
+before launching. For example, to test a libft project:
 
-    USB debugging can also be done wirelessly, so the same things are valid for wireless.
+```bash
+bash ~/.murmurbox/murmurbox.bash murminette libft /path/to/libft
+```
 
-    Multiple devices can be added to a single adb server. If you want to specify manually, gnirehtet [ip:port | serialid].
+Replace `/path/to/libft` with your project directory. The `5` → `f` menu entry
+also sets up a Docker-based `murminette` command; that option requires Docker.
 
-    This is just the setup script.
+[Project repository](https://github.com/murmurlab/murminette)
 
-    It installs and runs Java without brew for the Java version of gnirehtet.
+### install brew (`1`)
 
-    The Rust version of gnirehtet is available in the brew repo, it takes about 30 minutes to run, excluding downloading, because it is about 650MB.
+> [!NOTE]
+> Legacy installer for the Homebrew package manager.
 
-    It was taking a long time to compile Java with brew, so it is being installed quickly by downloading compiled source Java 8u331.
+### install valgrind (`v`)
 
-    The files downloaded by the script are adbtools java and the source of our program, which is the link below.
+> [!NOTE]
+> Legacy installer that uses Homebrew to install Valgrind.
 
-    https://github.com/Genymobile/gnirehtet
-    \
-    \
-    ss
+Valgrind is an open-source tool used for detecting memory errors and performance issues.
 
-![alt text](assets/SS2.png "ss")
+### libstdc++ setup for Apple Clang
 
-![alt text](assets/SS.png "© born2beroot")
-\
-\
-<a href="https://www.linkedin.com/company/born2beroot/">
-<img src="https://www.born2beroot.com/images/b2r.png" alt= "© born2beroot" width="400" height="400">
-</a>
+> [!NOTE]
+> Legacy script for macOS only.
+
+[The setup script](modules/apple_clang12_gnulibstdcxx_abi_installer.bash) extracts
+a supplied GCC ZIP archive and adds library paths and compiler/linker flags to
+`~/.bash_profile` for using libstdc++ with Apple Clang. It is run separately from
+the main menu.
+
+### gnirehtet installer (`7`)
+
+> [!WARNING]
+> Use at your own risk. You are responsible for changes to your device and network settings.
+
+  USB debugging must be enabled.
+
+  The bridge is connected to the VPN as a VPN. The apk directly configures the VPN configuration (not only for VPN, but also for running adb forward and reverse commands required for communication between the adb on the server and the adb on the android).
+
+  I do not want to write detailed usage because the program is explained in the repo below.
+
+  The program is started in the last line of the script on the first installation. To run it again, just run the last line.
+
+  USB debugging can also be done wirelessly, so the same things are valid for wireless.
+
+  Multiple devices can be added to a single adb server. If you want to specify manually, gnirehtet [ip:port | serialid].
+
+  This is just the setup script.
+
+  It installs and runs Java without brew for the Java version of gnirehtet.
+
+  The Rust version of gnirehtet is available in the brew repo, it takes about 30 minutes to run, excluding downloading, because it is about 650MB.
+
+  It was taking a long time to compile Java with brew, so it is being installed quickly by downloading compiled source Java 8u331.
+
+  The files downloaded by the script are adbtools java and the source of our program, which is the link below.
+
+  https://github.com/Genymobile/gnirehtet
+
+---
+
+© [born2beroot](https://www.born2beroot.com/) · [GitHub](https://github.com/Born2beRoot) · [LinkedIn](https://www.linkedin.com/company/born2beroot/) · [admin@born2beroot.com](mailto:admin@born2beroot.com)

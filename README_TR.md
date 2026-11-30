@@ -1,5 +1,11 @@
+[![Sürüm](https://img.shields.io/badge/version-1.0.3--beta.2-blue)](murmurbox.bash)
+[![English](https://img.shields.io/badge/language-English-blue)](README.md)
+[![Türkçe](https://img.shields.io/badge/dil-T%C3%BCrk%C3%A7e-red)](README_TR.md)
+
 ```mathematica
-888888b.                              .d8888b.  888888b.            8888888b.                   888   ©
+Authors; murmur Feathea reepNao
+
+888888b.                              .d8888b.  888888b.            8888888b.                   888
 888  "88b                            d88P  Y88b 888  "88b           888   Y88b                  888    
 888  .88P                                   888 888  .88P           888    888                  888    
 8888888K.   .d88b.  888d888 88888b.       .d88P 8888888K.   .d88b.  888   d88P .d88b.   .d88b.  888888 
@@ -8,194 +14,223 @@
 888   d88P Y88..88P 888     888  888 888"       888   d88P Y8b.     888  T88b Y88..88P Y88..88P Y88b.  
 8888888P"   "Y88P"  888     888  888 888888888  8888888P"   "Y8888  888   T88b "Y88P"   "Y88P"   "Y888 
 ```
-
-
+<img src="https://github.com/user-attachments/assets/a0c209ab-0592-4053-bcf3-8214b3430205"
+    style="width: 100%; object-fit: cover;">
 <!-- ![alt text](https://www.born2beroot.com/images/b2r.png "© born2beroot") -->
 ---
 
-# murmurLAB© scripts pack
+# murmurBOX script paketi
 
-![alt text](SS2.png "© born2beroot")
+![murmurBOX ana menüsü](assets/menu.png)
 
-installation
+## Kurulum / güncelleme
 
 ```bash
-git clone https://github.com/murmurlab/scripts.git ~/.murmurbox ; sh ~/.murmurbox/murmurbox.bash
+git clone https://github.com/murmurlab/scripts.git ~/.murmurbox ; bash ~/.murmurbox/murmurbox.bash
+```
+
+> [!NOTE]
+> Menüyü açmak için `bash ~/.murmurbox/murmurbox.bash` komutunu çalıştırın.
+
+### ~~Alternatif kurulum~~
+
+> [!WARNING]
+> Şu anda çalışmıyor; bu kurulum yöntemi ileride geliştirilecek.
+
+~~`curl -sSL https://raw.githubusercontent.com/murmurlab/scripts/master/murmurbox.bash |bash`~~
+
+## Kaldırma
+
+```bash
+rm -fr ~/.murmurbox
 ```
 
 ---
 
-- ## Ev dizini yedekleme (`b`)
+## Özellikler
 
-  Ana menüde `b` ile yedekleme alt menüsünü açın. Yedek oluşturma, deneme ve mevcut
-  arşivi doğrulama işlemlerini seçebilir; kaynak/çıktı yollarını, hariç tutulanları,
-  sıkıştırmayı, yedekleme sonrası doğrulamayı, ayrıntılı çıktıyı ve hata günlüğünü
-  ayarlayabilirsiniz. Yolları ve desenleri tırnaksız girin; boşluklar, `~` ve `~/`
-  desteklenir. Ayarlar alt menüden çıkana kadar tutulur. `r` çalıştırır, `h` script
-  yardımını gösterir; `q`, `0` veya Enter ana menüye döner. Mevcut çıktı dosyalarının
-  üzerine yazılmaz. Arşiv adına uzantıdan önce zaman damgası eklenir; dosya uzantısını
-  seçtiğiniz sıkıştırmaya uygun girin. Kaynağın içine kaydederken hedef dizini ve
-  varsa hata günlüğünü hariç tutun.
+### SSH sunucusu (`ss`)
 
-  Bash 4.4+, GNU tar, GNU find ve seçilen sıkıştırma aracı gerekir.
-  Modül `modules/backup_home/` klasöründedir: `main.bash` menüyü,
-  `backup-home.bash` CLI işlevini sağlar. Menüyü doğrudan açmak için
-  `bash modules/backup_home/main.bash`; CLI yardımı için
-  `bash modules/backup_home/backup-home.bash --help` kullanın.
-  Alt menü kontrolleri: `python3 tests/backup_home_test.py`.
+Linux'ta systemd kullanıcı servisi üzerinden bir SSH sunucusu yapılandırır ve
+başlatır; varsayılan port `4444`'tür. OpenSSH sunucusunun kurulu olması gerekir.
+Bu modül macOS'ta SSH sunucusu kurulumu yapmaz.
 
-- ## NEW! dynamic goinfre (canary) 10)
+Başka bir bilgisayardan bağlanmak için:
 
-    **select for first-setup 2) then,**
+```bash
+ssh -p 4444 username@192.168.1.10
+```
 
-    > msvscode yedekleri, skicka uzerinden google drive a yapilmaktadir. skicka calismazsa msvscode yedeklemesi yapamazsiniz.
-    skicka calisabilmesi icin First Backup 2) secip islem bittikten sonra ~/.skicka.config icerisine console.cloud.google.com dan proje olusturup APIs & Services kismindan credentials kismindan DesktopApp tipinde OAuthClientId credentials olusturup clientid ve clientsecret vermeniz gerekiyor ardindan APIs & Services kismindan Enabled APIs & services kismindan Google Drive API acmaniz gerekir sonra OAuth consent screen kismindan ya uygulamayi publish etmeli yada kendinizi eklemelisiniz. SON OLARAK SKICKA CONFIG DE KI ; YORUM SATIRINI KALDIRMAYI UNUTMAYIN
+`username` ve `192.168.1.10` yerine sunucunun çalıştığı bilgisayardaki kullanıcı
+adını ve o bilgisayarın IP adresini yazın. Sunucuya SSH portundan erişilebilmelidir.
 
-    Store your VS Code and browsers' data on '/goinfre' for a smoother and faster experience."
+Örneğin SSH üzerinden bir depoyu klonlamak için:
 
-  - Seçenek 1: Yedekleri indirme
+```text
+$ git clone ssh://murmur@k1m10s04.101example.com.tr:4444/home/murmur/sgoinfre/testrepo /tmp/test
+Cloning into '/tmp/test'...
+(murmur@k1m10s04.101example.com.tr) Password:
+client_input_hostkeys: received duplicated ssh-rsa host key
+pyenv: cannot rehash: /opt/pyenv/shims isn't writable
+remote: Enumerating objects: 434, done.
+remote: Counting objects: 100% (434/434), done.
+remote: Compressing objects: 100% (181/181), done.
+remote: Total 434 (delta 241), reused 431 (delta 240), pack-reused 0
+Receiving objects: 100% (434/434), 425.32 KiB | 30.38 MiB/s, done.
+Resolving deltas: 100% (241/241), done.
+```
 
-    Kullanıcıdan bir Git deposu adresi alınır ve gerekli kontroller yapılır.
-    Eğer brew yoksa, Homebrew, go ve go skicka tool yüklenir .
-    Yedekler indirilir.
-    Microsoft Edge, Google Chrome ve msvscode için gereken dosyalar indirilir ve çıkartılır.
-    Tarayıcılar için yoksa alias'lar oluşturulur.
-    >msvscode | google-chrome terminale kode | chrome yazarak acilir
+Kaynak depo, bare veya normal bir Git deposu olabilir.
 
-  - Seçenek 2: İlk yedekleme
+### Yerel Git deposu (`vg`)
 
-    Kullanıcının msvscode ve tarayici verileri yedeklenir git reposuna ve buluta.
+Git remote olarak kullanılmak üzere `~/.vogsphere` konumunda boş bir bare Git
+deposu oluşturur. Sunucu bilgisayarda `vg` seçeneğini çalıştırın; ardından Linux'ta
+`ss` ile SSH sunucusunu başlatın. Başka bir bilgisayardan depoyu klonlamak için:
 
-  - Seçenek 3: Tarayıcı Verilerini Git'e Yükleme
+```bash
+GIT_SSH_COMMAND='ssh -p 4444' git clone username@192.168.1.10:.vogsphere project
+```
 
-    Tüm tarayıcı verileri Git reposuna eklenir ve yedeklenir.
+Yukarıdaki SSH örneğindeki gibi sunucu bilgisayarın kullanıcı adını ve IP adresini
+kullanın. Depo, yerel `project` klasörüne klonlanır. Başlangıçta boştur; bir çalışma
+kopyasından commit'ler bu depoya push edilebilir.
 
-  - Seçenek 4: VS Code Verilerini Buluta Yükleme
+### Ev dizini yedekleme (`b`)
 
-    VS Code verileri yedeklenir, skicka kullanılarak buluta yüklenir.
+Ana menüde `b` seçeneğiyle yedek oluşturabilir, yedeğe nelerin ekleneceğini
+önizleyebilir veya mevcut bir arşivi doğrulayabilirsiniz. Yedeklemeden önce kaynak,
+hedef, hariç tutulacaklar ve sıkıştırma yöntemini seçin.
 
-- ## big file finder 1)
+### YENİ! web ftp explorer (canary) (`w`)
 
-    > Lists directories in the given directory with a size greater than the given size up to the given depth
-    .
-    ![alt text](bigsmoke.jpeg "© born2beroot")
+Web üzerinden açılan bir FTP sunucusuna benzer LAN/WAN dosya yöneticisi.
+![alt text](assets/wfm.png "ss")
 
-- ## mac storage cleaner 2)
+### dynamic goinfre
 
-    program/command removes:
-  - the Trash contents.
-  - 42 caches from Library and Home directories.
-  - Chrome Caches.
-  - VSCode Caches and its workspaces cache storage.
-  - Social Media Apps Caches, like Slack and Discord.
-  - FileSystems which are located in browsers profiles directories, such as Chrome and Chromium.
-  
-  https://github.com/ombhd/Cleaner_42
+> [!CAUTION]
+> Kullanımdan kaldırıldı; bu özellik artık bakımlanmıyor.
 
-- ## recovery 42 disk (mount disk) 3)
+### büyük dosya bulucu (`f`)
 
-    ! Attention You're responsible !
-    \
-    **fix this**
-    > Login hook
-    >>Failed to find an iSCSI volume with the right name
-    >---------------------------------------------| OK |
+  > Verilen dizindeki, belirtilen boyuttan büyük dizinleri belirtilen derinliğe kadar listeler.
 
-- ## install sleepwipe 4)
-    >
-    >sleepwipe is alternative to caffeinate
+  ![alt text](assets/bigsmoke.jpeg "© born2beroot")
 
-    ```none
-    NAME
-                    sleepwipe -- prevent the system from sleeping on behalf of a utility
-    SYNOPSIS
-                    sleepwipe [-a] [-t timeout]
-    DESCRIPTION
-                    sleepwipe prevents the system from going to sleep based on specific events.
-                    If no events are specified, the sleep prevention is activated indefinitely.
-                    A helper event can be specified to perform actions based on that event; for example,
-                    waiting for the exit status of a given process ID and reactivating sleep when it exits.
-                    Available options:
-                    -t              This event prevents the system from going to sleep for the given value (in seconds).
-                                    It returns an error if no value is specified.
-                    -p              This event prevents the system from going to sleep until the given process ID exits.
-                                    If no process ID is specified, an error is thrown.
-                    -k              Do not block the computer sleep feature unless you click on some specific keys of
-                                    the keyboard and the mouse.
-    Currently Unavailable
-                    -k, key, keyboard
-    ```
+### Mac depolama temizleyici (`c`)
 
-    oss https://github.com/fleizean/sleepwipe
+  Program/komut şunları siler:
+- Çöp kutusunun içeriği.
+- Library ve ev dizinlerindeki 42 önbellekleri.
+- Chrome önbellekleri.
+- VS Code önbellekleri ve çalışma alanı önbelleği.
+- Slack ve Discord gibi sosyal medya uygulamalarının önbellekleri.
+- Chrome ve Chromium gibi tarayıcıların profil dizinlerindeki FileSystems verileri.
 
-- ## .zlogin 5)
+https://github.com/ombhd/Cleaner_42
 
-    autorun config of frequently used settings for login event
+### 42 diskini kurtarma (diski bağlama) (`i`)
 
-  - enable dark mode
-  - set "code" cmd
+> [!NOTE]
+> Eski (legacy) bir özelliktir ve yalnızca macOS'ta kullanılabilir. 42 ev dizini disklerinde görülen `Failed to find an iSCSI volume with the right name` oturum açma hatası için hazırlanmıştır.
 
-- ## matrix 6)
-    >
-    >start bit matris view within sleepwipe
+### sleepwipe (`s`)
 
-    ```py
-    $>
-    0101010101010101001010101010101010
-    0101010101010101001010101010101010
-    0101010101010101001010101010101010
-    0101010101010101001010101010101010
-    0101010101010101001010101010101010
-    0101010101010101001010101010101010
-    0101010101010101001010101010101010
-    0101010101010101001010101010101010
-    0101010101010101001010101010101010
-    0101010101010101001010101010101010
-    0101010101010101001010101010101010...
-    
-    ```
+sleepwipe, sistemin uykuya geçmesini engelleyen bir caffeinate alternatifidir.
 
-- ## install brew 7)
+> [!NOTE]
+> Aşağıdaki komut, tanıtım amacıyla verilen bir kullanım örneğidir.
 
-    >install brew package mgr
+```bash
+sleepwipe -t 60
+```
 
-- ## install valgrind 8)
+[Kaynak kodu](https://github.com/fleizean/sleepwipe)
 
-  Valgrind is an open-source tool used for detecting memory errors and performance issues.
+### matrix (`m`)
+  >
+  >sleepwipe ile bit matrisi görünümünü başlatır.
 
-- ## gnirehted installer 9)
+  ```text
+  $>
+  0101010101010101001010101010101010
+  0101010101010101001010101010101010
+  0101010101010101001010101010101010
+  0101010101010101001010101010101010
+  0101010101010101001010101010101010
+  0101010101010101001010101010101010
+  0101010101010101001010101010101010
+  0101010101010101001010101010101010
+  0101010101010101001010101010101010
+  0101010101010101001010101010101010
+  0101010101010101001010101010101010...
 
-    Usb debug açık olması gerekiyor
-    Bridge'e vpn olarak bağlanılıyor vpn konfigürasyonlarını apk direkt yapıyor (sadece vpn için degil serverdaki adb ile androiddeki adb nin haberleşmesi için gerekli adb forward, reverse komutlarını çalıştırması için)
+  ```
 
-    Detaylı kullanım yazmak istemiyorum çünkü program aşağıdaki repoda anlatılmış
+### Murminette
 
-    İlk kurulumda scriptteki en son satırda programı çalıştırıyor tekrar çalıştırmak istediğinizde en son satırı çalıştırmanız yeterli
+42 projeleri için Murminette test aracını çalıştırır; başlatmadan önce yerel
+dosyalarını kurar veya günceller. Örneğin bir libft projesini test etmek için:
 
-    Kablosuz olarak da usb debug yapılabiliyor bu yüzden kablosuz olarak da aynı şeyler geçerli
+```bash
+bash ~/.murmurbox/murmurbox.bash murminette libft /path/to/libft
+```
 
-    tek adb servera birden fazla cihaz eklenebiliyor manuel belirtmek isterseniz gnirehtet [ip:port | serialid]
+`/path/to/libft` yerine proje dizininizi yazın. Menüdeki `5` → `f` seçeneği ayrıca
+Docker üzerinden çalışan bir `murminette` komutu tanımlar; bu seçenek Docker
+gerektirir.
 
-    bu sadece setup scriptidir
-    gnirehtetin java versiyonu icin brewsiz java kurup calistirir
+[Proje deposu](https://github.com/murmurlab/murminette)
 
-    gnirehtetin rust versiyonu 650mb civari oldugu icin indirmesi haric 30dk suruyor brew reposunda mevcuttur
-    brewli javada derlemesi uzun suruyodu oyuzden derlenmis source java 8u331 indirip hizli sekilde kuruluyor
+### brew kurulumu (`1`)
 
-    scriptin indirdigi dosyalar adbtools java ve kaynagi assagidaki link olan programimiz
+> [!NOTE]
+> Homebrew paket yöneticisi için eski (legacy) kurulum aracıdır.
 
-    https://github.com/Genymobile/gnirehtet
-    \
-    \
-    ss
+### valgrind kurulumu (`v`)
 
-![alt text](SS.png "© born2beroot")
-\
-\
-<a href="https://www.linkedin.com/company/born2beroot/">
-<img src="https://www.born2beroot.com/images/b2r.png" alt= "© born2beroot" width="400" height="400">
-</a>
+> [!NOTE]
+> Valgrind'i Homebrew üzerinden kuran eski (legacy) kurulum aracıdır.
 
-admin@born2beroot.com https://github.com/Born2beRoot 
+Valgrind, bellek hatalarını ve performans sorunlarını tespit etmek için kullanılan açık kaynaklı bir araçtır.
 
-<a href="https://www.linkedin.com/company/born2beroot/">Linkedln born2beroot©</a> & <a href="https://www.born2beroot.com/">born2beroot.com ©</a>
+### Apple Clang için libstdc++ kurulumu
+
+> [!NOTE]
+> Yalnızca macOS için hazırlanmış eski (legacy) bir betiktir.
+
+[Kurulum betiği](modules/apple_clang12_gnulibstdcxx_abi_installer.bash), verilen
+GCC ZIP arşivini açar ve Apple Clang ile libstdc++ kullanmak için kütüphane yollarını
+ve derleme/bağlama bayraklarını `~/.bash_profile` dosyasına ekler. Ana menüden
+bağımsız çalıştırılır.
+
+### gnirehtet kurulumu (`7`)
+
+> [!WARNING]
+> Kendi sorumluluğunuzda kullanın. Cihazınızda ve ağ ayarlarınızda yapılan değişikliklerden siz sorumlusunuz.
+
+  Usb debug açık olması gerekiyor
+  Bridge'e vpn olarak bağlanılıyor vpn konfigürasyonlarını apk direkt yapıyor (sadece vpn için degil serverdaki adb ile androiddeki adb nin haberleşmesi için gerekli adb forward, reverse komutlarını çalıştırması için)
+
+  Detaylı kullanım yazmak istemiyorum çünkü program aşağıdaki repoda anlatılmış
+
+  İlk kurulumda scriptteki en son satırda programı çalıştırıyor tekrar çalıştırmak istediğinizde en son satırı çalıştırmanız yeterli
+
+  Kablosuz olarak da usb debug yapılabiliyor bu yüzden kablosuz olarak da aynı şeyler geçerli
+
+  tek adb servera birden fazla cihaz eklenebiliyor manuel belirtmek isterseniz gnirehtet [ip:port | serialid]
+
+  bu sadece setup scriptidir
+  gnirehtetin java versiyonu icin brewsiz java kurup calistirir
+
+  gnirehtetin rust versiyonu 650mb civari oldugu icin indirmesi haric 30dk suruyor brew reposunda mevcuttur
+  brewli javada derlemesi uzun suruyodu oyuzden derlenmis source java 8u331 indirip hizli sekilde kuruluyor
+
+  scriptin indirdigi dosyalar adbtools java ve kaynagi assagidaki link olan programimiz
+
+  https://github.com/Genymobile/gnirehtet
+
+---
+
+© [born2beroot](https://www.born2beroot.com/) · [GitHub](https://github.com/Born2beRoot) · [LinkedIn](https://www.linkedin.com/company/born2beroot/) · [admin@born2beroot.com](mailto:admin@born2beroot.com)
