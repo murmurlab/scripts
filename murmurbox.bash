@@ -1,5 +1,5 @@
 
-ver="1.0.3_b1"
+ver="1.0.3-beta.2"
 os=$(uname -s)
 USER=`who | awk '{print $1;}' | head -n 1`
 if [ "$os" == "Linux" ]; then

@@ -25,6 +25,25 @@ git clone https://github.com/murmurlab/scripts.git ~/.murmurbox ; sh ~/.murmurbo
 
 ---
 
+- ## Ev dizini yedekleme (`b`)
+
+  Ana menüde `b` ile yedekleme alt menüsünü açın. Yedek oluşturma, deneme ve mevcut
+  arşivi doğrulama işlemlerini seçebilir; kaynak/çıktı yollarını, hariç tutulanları,
+  sıkıştırmayı, yedekleme sonrası doğrulamayı, ayrıntılı çıktıyı ve hata günlüğünü
+  ayarlayabilirsiniz. Yolları ve desenleri tırnaksız girin; boşluklar, `~` ve `~/`
+  desteklenir. Ayarlar alt menüden çıkana kadar tutulur. `r` çalıştırır, `h` script
+  yardımını gösterir; `q`, `0` veya Enter ana menüye döner. Mevcut çıktı dosyalarının
+  üzerine yazılmaz. Arşiv adına uzantıdan önce zaman damgası eklenir; dosya uzantısını
+  seçtiğiniz sıkıştırmaya uygun girin. Kaynağın içine kaydederken hedef dizini ve
+  varsa hata günlüğünü hariç tutun.
+
+  Bash 4.4+, GNU tar, GNU find ve seçilen sıkıştırma aracı gerekir.
+  Modül `modules/backup_home/` klasöründedir: `main.bash` menüyü,
+  `backup-home.bash` CLI işlevini sağlar. Menüyü doğrudan açmak için
+  `bash modules/backup_home/main.bash`; CLI yardımı için
+  `bash modules/backup_home/backup-home.bash --help` kullanın.
+  Alt menü kontrolleri: `python3 tests/backup_home_test.py`.
+
 - ## NEW! dynamic goinfre (canary) 10)
 
     **select for first-setup 2) then,**

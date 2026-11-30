@@ -3,7 +3,11 @@ runner()
   clear
   linex
   # =======================================================================
-  source "$rootmur/modules/$1.bash"
+  if [ -f "$rootmur/modules/$1/main.bash" ]; then
+    source "$rootmur/modules/$1/main.bash"
+  else
+    source "$rootmur/modules/$1.bash"
+  fi
   # =======================================================================
   # read
 }

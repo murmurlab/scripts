@@ -38,6 +38,25 @@ rm -fr ~/.murmurbox
 
 ---
 
+- ## Home backup (`b`)
+
+  Select `b` in the main menu to configure and run a backup, a dry run, or an
+  integrity check on an existing archive. Set source/output paths, exclusions,
+  compression, post-backup verification, verbose output, and an optional error log.
+  Enter paths and patterns without shell quotes; spaces, `~`, and `~/` are supported.
+  Settings last until you leave this submenu. `r` runs, `h` shows script help,
+  and `q`, `0`, or Enter returns to the main menu. Existing output files are refused.
+  Backup names receive a timestamp before the extension; choose an extension matching
+  the selected compression. When saving inside the source, exclude the destination
+  directory (and any error log) from the backup.
+
+  Requires Bash 4.4+, GNU tar, GNU find, and the selected compression tool.
+  The module lives in `modules/backup_home/`: `main.bash` opens the menu and
+  `backup-home.bash` provides the CLI. Open the menu directly with
+  `bash modules/backup_home/main.bash`, or show CLI help with
+  `bash modules/backup_home/backup-home.bash --help`.
+  Run submenu checks with `python3 tests/backup_home_test.py`.
+
 - ## NEW! web ftp explorer (canary) 12)
 
   Similar to FTP Server opened from the web: LAN/WAN file manager

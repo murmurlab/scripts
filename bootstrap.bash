@@ -90,6 +90,7 @@ while true; do
     'ss') runner "sshd" ;;
     'vg') runner "vog" ;;
     'f') runner "find_fat" ;;
+    'b') runner "backup_home" ;;
     'c') runner "maktemizlemek" ;;
     'i') runner "mount_and_blade" ;;
     's') runner "sleepwipe_installer" ;;
